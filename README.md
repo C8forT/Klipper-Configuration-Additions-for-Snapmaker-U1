@@ -45,8 +45,8 @@ Notes:
 
         'PLA':       {'bed': 50, 'chamber': 50,  'int_fan': 0.40, 'exh_fan': 0.20, 'time': 21600},
        'PETG':      {'bed': 60, 'chamber': 60, 'int_fan': 0.45, 'exh_fan': 0.20, 'time': 21600},
-        'ABS':       {'bed': 70, 'chamber': 70, 'int_fan': 0.50, 'exh_fan': 0.20, 'time': 21600},
-        'ASA':       {'bed': 70, 'chamber': 70, 'int_fan': 0.50, 'exh_fan': 0.20, 'time': 21600},
+        'ABS':       {'bed': 70, 'chamber': 65, 'int_fan': 0.50, 'exh_fan': 0.20, 'time': 21600},
+        'ASA':       {'bed': 70, 'chamber': 65, 'int_fan': 0.50, 'exh_fan': 0.20, 'time': 21600},
         'PVA':       {'bed': 50, 'chamber': 50,  'int_fan': 0.40, 'exh_fan': 0.20, 'time': 21600}
 
 'bed' is bed temperature, 'chamber' is chamber temperature, 'int_fan' is the Snapmaker U1 Top Cover circulation fan, 'exh_fan' is the Snapmaker U1 Top Cover exaust fan, and time is the time the filament drying cycle runs in seconds (21600 seconds is 6 hours).  Temp_Control_No_Chamber_Heater_Pax12 and Temp_Control_No_Chamber_Heater_Stock_Firmware each include a similar section, but without 'chamber' values.  If you wish to experiment with different values for temperatures, fan settings and times, do so in this section.

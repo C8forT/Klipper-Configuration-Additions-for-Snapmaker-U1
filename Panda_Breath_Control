@@ -81,8 +81,8 @@ gcode:
     {% set profiles = {
         'PLA':       {'bed': 50, 'chamber': 50,  'int_fan': 0.40, 'exh_fan': 0.20, 'time': 21600},
         'PETG':      {'bed': 60, 'chamber': 60, 'int_fan': 0.45, 'exh_fan': 0.20, 'time': 21600},
-        'ABS':       {'bed': 70, 'chamber': 70, 'int_fan': 0.50, 'exh_fan': 0.20, 'time': 21600},
-        'ASA':       {'bed': 70, 'chamber': 70, 'int_fan': 0.50, 'exh_fan': 0.20, 'time': 21600},
+        'ABS':       {'bed': 70, 'chamber': 60, 'int_fan': 0.50, 'exh_fan': 0.20, 'time': 21600},
+        'ASA':       {'bed': 70, 'chamber': 60, 'int_fan': 0.50, 'exh_fan': 0.20, 'time': 21600},
         'PVA':       {'bed': 50, 'chamber': 50,  'int_fan': 0.40, 'exh_fan': 0.20, 'time': 21600}
     } %}
 
@@ -195,10 +195,15 @@ gcode:
 [gcode_macro CHAMBER_PREHEAT_ON]
 description: Preheat - bed 100C, Stock Panda Breath 60C, nozzles 120C
 gcode:
+    {% if printer["gcode_macro START_FILAMENT_DRYER"].time_remaining|int > 0 %}
+        CANCEL_DRYER
+    {% else %}
+        PANDA_BREATH_DRY_STOP
+    {% endif %}
     SET_IDLE_TIMEOUT TIMEOUT=1800
     M140 S100
-    PANDA_BREATH_DRY_STOP ; End any native drying session before preheating
     M141 S60
+    SET_FAN_SPEED FAN=circulation_fan SPEED=0.60
     SET_HEATER_TEMPERATURE HEATER=extruder TARGET=120
     SET_HEATER_TEMPERATURE HEATER=extruder1 TARGET=120
     SET_HEATER_TEMPERATURE HEATER=extruder2 TARGET=120
@@ -207,9 +212,10 @@ gcode:
 [gcode_macro CHAMBER_PREHEAT_OFF]
 description: Stop chamber preheating
 gcode:
-    M140 S0
     PANDA_BREATH_DRY_STOP
+    M140 S0
     M141 S0
+    SET_FAN_SPEED FAN=circulation_fan SPEED=0
     SET_HEATER_TEMPERATURE HEATER=extruder TARGET=0
     SET_HEATER_TEMPERATURE HEATER=extruder1 TARGET=0
     SET_HEATER_TEMPERATURE HEATER=extruder2 TARGET=0
